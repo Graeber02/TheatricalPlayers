@@ -1,0 +1,46 @@
+﻿using System.Text;
+using System.Globalization;
+using TheatricalPlayers.Application.Interfaces;
+
+namespace TheatricalPlayers.Infrastructure.Builders;
+
+/// <summary>
+/// Responsável pela geração do extrato em texto.
+/// </summary>
+public class TextStatementBuilder : IStatementBuilder
+{
+    private readonly StringBuilder _builder = new();
+
+    private readonly CultureInfo _culture =
+        new("en-US");
+
+    public void Start(string customer)
+    {
+        _builder.AppendLine($"Statement for {customer}");
+    }
+
+    public void AddPerformance(
+        string playName,
+        decimal amount,
+        int audience)
+    {
+        _builder.AppendLine(
+            $" {playName}: {amount.ToString("C", _culture)} ({audience} seats)");
+    }
+
+    public void Finish(
+        decimal total,
+        int credits)
+    {
+        _builder.AppendLine(
+            $"Amount owed is {total.ToString("C", _culture)}");
+
+        _builder.AppendLine(
+            $"You earned {credits} credits");
+    }
+
+    public string Build()
+    {
+        return _builder.ToString();
+    }
+}

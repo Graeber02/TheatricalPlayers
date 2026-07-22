@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TheatricalPlayers.Api/TheatricalPlayers.Api.csproj" />
+  <Project Path="TheatricalPlayers.Application/TheatricalPlayers.Application.csproj" />
+  <Project Path="TheatricalPlayers.Domain/TheatricalPlayers.Domain.csproj" />
+  <Project Path="TheatricalPlayers.Infrastructure/TheatricalPlayers.Infrastructure.csproj" />
+  <Project Path="TheatricalPlayers.Tests/TheatricalPlayers.Tests.csproj" Id="c07b4eb0-e6e2-44a9-a75b-b2da17b566db" />
+</Solution>

@@ -1,0 +1,48 @@
+## Visual Studio / .NET / C# GitIgnore
+
+# VS cache
+.vs/
+.vscode/
+
+# Build results
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+# Logs
+*.log
+
+# .NET Core
+# Auto-generated
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Publish output
+publish/
+
+# Temp files
+*_i.c
+*_p.c
+*_h.h
+*.dbmdl
+*.jfm
+
+# Backup
+*.bak
+*.tmp
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+
+# Others
+*.DS_Store
