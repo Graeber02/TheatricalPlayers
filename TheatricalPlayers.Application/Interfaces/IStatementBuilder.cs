@@ -12,6 +12,7 @@ public interface IStatementBuilder
     void AddPerformance(
         string playName,
         decimal amount,
+        int credits,
         int audience);
 
     void Finish(

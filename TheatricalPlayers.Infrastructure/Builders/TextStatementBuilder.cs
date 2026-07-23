@@ -22,6 +22,7 @@ public class TextStatementBuilder : IStatementBuilder
     public void AddPerformance(
         string playName,
         decimal amount,
+        int credits,
         int audience)
     {
         _builder.AppendLine(

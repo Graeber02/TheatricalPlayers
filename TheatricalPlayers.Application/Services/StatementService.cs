@@ -87,6 +87,7 @@ public class StatementService : IStatementService
             builder.AddPerformance(
                 play.Name,
                 amount,
+                performanceCredits,
                 performance.Audience);
         }
 
