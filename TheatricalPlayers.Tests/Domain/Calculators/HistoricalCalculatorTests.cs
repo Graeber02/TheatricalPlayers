@@ -9,7 +9,6 @@ public class HistoricalCalculatorTests
     [Fact]
     public void Deve_somar_valores_de_tragedia_e_comedia()
     {
-        // Arrange
         var play = new Play
         {
             Name = "Alexander",
@@ -22,25 +21,17 @@ public class HistoricalCalculatorTests
             Audience = 30
         };
 
-        var historical = new HistoricalCalculator(
-            performance,
-            play);
+        var historical = new HistoricalCalculator();
+        var tragedy = new TragedyCalculator();
+        var comedy = new ComedyCalculator();
 
-        var tragedy = new TragedyCalculator(
-            performance,
-            play);
+        var amount = historical.CalculateAmount(performance, play);
 
-        var comedy = new ComedyCalculator(
-            performance,
-            play);
+        var expected =
+            tragedy.CalculateAmount(performance, play)
+            + comedy.CalculateAmount(performance, play);
 
-        // Act
-        var amount = historical.CalculateAmount();
-
-        // Assert
-        Assert.Equal(
-            tragedy.CalculateAmount() + comedy.CalculateAmount(),
-            amount);
+        Assert.Equal(expected, amount);
     }
 
     [Fact]
@@ -57,15 +48,15 @@ public class HistoricalCalculatorTests
             Audience = 30
         };
 
-        var calculator = new HistoricalCalculator(
-            performance,
-            play);
+        var calculator = new HistoricalCalculator();
+        var tragedy = new TragedyCalculator();
+        var comedy = new ComedyCalculator();
 
-        var amount = calculator.CalculateAmount();
+        var amount = calculator.CalculateAmount(performance, play);
 
         var expected =
-            new TragedyCalculator(performance, play).CalculateAmount()
-            + new ComedyCalculator(performance, play).CalculateAmount();
+            tragedy.CalculateAmount(performance, play)
+            + comedy.CalculateAmount(performance, play);
 
         Assert.Equal(expected, amount);
     }
@@ -84,15 +75,15 @@ public class HistoricalCalculatorTests
             Audience = 30
         };
 
-        var calculator = new HistoricalCalculator(
-            performance,
-            play);
+        var calculator = new HistoricalCalculator();
+        var tragedy = new TragedyCalculator();
+        var comedy = new ComedyCalculator();
 
-        var amount = calculator.CalculateAmount();
+        var amount = calculator.CalculateAmount(performance, play);
 
         var expected =
-            new TragedyCalculator(performance, play).CalculateAmount()
-            + new ComedyCalculator(performance, play).CalculateAmount();
+            tragedy.CalculateAmount(performance, play)
+            + comedy.CalculateAmount(performance, play);
 
         Assert.Equal(expected, amount);
     }
@@ -111,11 +102,9 @@ public class HistoricalCalculatorTests
             Audience = 35
         };
 
-        var calculator = new HistoricalCalculator(
-            performance,
-            play);
+        var calculator = new HistoricalCalculator();
 
-        var credits = calculator.CalculateCredits();
+        var credits = calculator.CalculateCredits(performance, play);
 
         Assert.Equal(5, credits);
     }

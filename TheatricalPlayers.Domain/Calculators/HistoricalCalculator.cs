@@ -1,43 +1,29 @@
 ﻿using TheatricalPlayers.Domain.Entities;
+using TheatricalPlayers.Domain.Enums;
 
 namespace TheatricalPlayers.Domain.Calculators;
 
-/// <summary>
-/// Calculadora responsável pelas peças históricas.
-/// O valor corresponde à soma dos cálculos de Tragédia e Comédia.
-/// </summary>
-public class HistoricalCalculator : PerformanceCalculator
+public sealed class HistoricalCalculator : PerformanceCalculator
 {
-    public HistoricalCalculator(
+    public override PlayType SupportedType => PlayType.Historical;
+
+    public override decimal CalculateAmount(
         Performance performance,
         Play play)
-        : base(performance, play)
     {
-    }
+        var baseAmount = CalculateBaseAmount(play);
 
-    /// <summary>
-    /// Valor = Tragédia + Comédia.
-    /// </summary>
-    public override decimal CalculateAmount()
-    {
-        var tragedyCalculator = new TragedyCalculator(
-            Performance,
-            Play);
+        var tragedyAmount =
+            baseAmount + Math.Max(performance.Audience - 30, 0) * 10m;
 
-        var comedyCalculator = new ComedyCalculator(
-            Performance,
-            Play);
+        var comedyAmount = baseAmount + performance.Audience * 3m;
 
-        return tragedyCalculator.CalculateAmount()
-             + comedyCalculator.CalculateAmount();
-    }
+        if (performance.Audience > 20)
+        {
+            comedyAmount += 100m;
+            comedyAmount += (performance.Audience - 20) * 5m;
+        }
 
-    /// <summary>
-    /// Créditos padrão.
-    /// Apenas peças de comédia recebem bônus.
-    /// </summary>
-    public override int CalculateCredits()
-    {
-        return base.CalculateCredits();
+        return tragedyAmount + comedyAmount;
     }
 }

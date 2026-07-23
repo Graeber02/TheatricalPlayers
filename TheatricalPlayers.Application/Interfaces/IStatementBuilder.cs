@@ -1,4 +1,4 @@
-﻿using TheatricalPlayers.Domain.Entities;
+﻿using TheatricalPlayers.Application.Enums;
 
 namespace TheatricalPlayers.Application.Interfaces;
 
@@ -7,6 +7,8 @@ namespace TheatricalPlayers.Application.Interfaces;
 /// </summary>
 public interface IStatementBuilder
 {
+    StatementFormat SupportedFormat { get; }
+
     void Start(string customer);
 
     void AddPerformance(
@@ -15,9 +17,7 @@ public interface IStatementBuilder
         int credits,
         int audience);
 
-    void Finish(
-        decimal total,
-        int credits);
+    void Finish(decimal total, int credits);
 
     string Build();
 }

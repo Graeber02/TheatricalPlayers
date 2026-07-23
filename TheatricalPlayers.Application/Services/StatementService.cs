@@ -4,6 +4,7 @@ using TheatricalPlayers.Application.Interfaces;
 using TheatricalPlayers.Domain.Entities;
 using TheatricalPlayers.Domain.Exceptions;
 using TheatricalPlayers.Domain.Factories;
+using TheatricalPlayers.Domain.Interfaces;
 
 namespace TheatricalPlayers.Application.Services;
 
@@ -14,13 +15,16 @@ public class StatementService : IStatementService
 {
     private readonly IPlayRepository _repository;
     private readonly IStatementBuilderFactory _factory;
+    private readonly IPerformanceCalculatorFactory _calculatorFactory;
 
     public StatementService(
         IPlayRepository repository,
-        IStatementBuilderFactory factory)
+        IStatementBuilderFactory factory,
+        IPerformanceCalculatorFactory calculatorFactory)
     {
         _repository = repository;
         _factory = factory;
+        _calculatorFactory = calculatorFactory;
     }
 
     public async Task<StatementResponse> GenerateStatementAsync(
@@ -69,16 +73,10 @@ public class StatementService : IStatementService
                     performance.PlayId);
             }
 
-            var calculator =
-                PerformanceCalculatorFactory.Create(
-                    performance,
-                    play);
+            var calculator = _calculatorFactory.Create(play);
 
-            var amount =
-                calculator.CalculateAmount();
-
-            var performanceCredits =
-                calculator.CalculateCredits();
+            var amount = calculator.CalculateAmount(performance, play);
+            var performanceCredits = calculator.CalculateCredits(performance, play);
 
             total += amount;
 

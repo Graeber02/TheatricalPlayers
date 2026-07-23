@@ -1,37 +1,30 @@
-﻿using TheatricalPlayers.Domain.Calculators;
-using TheatricalPlayers.Domain.Entities;
+﻿using TheatricalPlayers.Domain.Entities;
 using TheatricalPlayers.Domain.Enums;
 using TheatricalPlayers.Domain.Interfaces;
 
 namespace TheatricalPlayers.Domain.Factories;
 
-// Responsável por criar o Calculator correto.
-public static class PerformanceCalculatorFactory
+public sealed class PerformanceCalculatorFactory
+    : IPerformanceCalculatorFactory
 {
-    public static IPerformanceCalculator Create(
-        Performance performance,
-        Play play)
+    private readonly IReadOnlyDictionary<PlayType, IPerformanceCalculator>
+        _calculators;
+
+    public PerformanceCalculatorFactory(
+        IEnumerable<IPerformanceCalculator> calculators)
     {
-        return play.Type switch
+        _calculators = calculators.ToDictionary(
+            calculator => calculator.SupportedType);
+    }
+
+    public IPerformanceCalculator Create(Play play)
+    {
+        if (_calculators.TryGetValue(play.Type, out var calculator))
         {
-            PlayType.Tragedy =>
-                new TragedyCalculator(
-                    performance,
-                    play),
+            return calculator;
+        }
 
-            PlayType.Comedy =>
-                new ComedyCalculator(
-                    performance,
-                    play),
-
-            PlayType.Historical =>
-                new HistoricalCalculator(
-                    performance,
-                    play),
-
-            _ =>
-                throw new NotSupportedException(
-                    $"Tipo {play.Type} não suportado.")
-        };
+        throw new NotSupportedException(
+            $"Tipo {play.Type} não suportado.");
     }
 }

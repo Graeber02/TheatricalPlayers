@@ -6,13 +6,9 @@ namespace TheatricalPlayers.Tests.Domain.Calculators;
 
 public class ComedyCalculatorTests
 {
-    #region Happy Path
-
     [Fact]
     public void Deve_calcular_valor_quando_publico_igual_20()
     {
-        // Arrange
-
         var play = new Play
         {
             Name = "As You Like It",
@@ -25,19 +21,9 @@ public class ComedyCalculatorTests
             Audience = 20
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        // Act
-
-        var amount = calculator.CalculateAmount();
-
-        // Assert
-
-        // Base = 300
-        // Público = 20 * 3 = 60
-        // Total = 360
+        var amount = calculator.CalculateAmount(performance, play);
 
         Assert.Equal(360m, amount);
     }
@@ -45,8 +31,6 @@ public class ComedyCalculatorTests
     [Fact]
     public void Deve_calcular_valor_quando_publico_maior_20()
     {
-        // Arrange
-
         var play = new Play
         {
             Name = "As You Like It",
@@ -59,28 +43,12 @@ public class ComedyCalculatorTests
             Audience = 25
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        // Act
-
-        var amount = calculator.CalculateAmount();
-
-        // Assert
-
-        // Base = 300
-        // Público = 75
-        // Extra = 100
-        // (25-20)=5 *5 =25
-        // Total = 500
+        var amount = calculator.CalculateAmount(performance, play);
 
         Assert.Equal(500m, amount);
     }
-
-    #endregion
-
-    #region Boundary Tests
 
     [Fact]
     public void Deve_considerar_1000_linhas_quando_menor()
@@ -96,14 +64,9 @@ public class ComedyCalculatorTests
             Audience = 20
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        var amount = calculator.CalculateAmount();
-
-        // Base =100
-        // Público =60
+        var amount = calculator.CalculateAmount(performance, play);
 
         Assert.Equal(160m, amount);
     }
@@ -122,14 +85,9 @@ public class ComedyCalculatorTests
             Audience = 20
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        var amount = calculator.CalculateAmount();
-
-        // Base=400
-        // Público=60
+        var amount = calculator.CalculateAmount(performance, play);
 
         Assert.Equal(460m, amount);
     }
@@ -148,23 +106,12 @@ public class ComedyCalculatorTests
             Audience = 21
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        var amount = calculator.CalculateAmount();
-
-        // Base=300
-        // Público=63
-        // Extra=100
-        // ExtraPessoa=5
+        var amount = calculator.CalculateAmount(performance, play);
 
         Assert.Equal(468m, amount);
     }
-
-    #endregion
-
-    #region Credits
 
     [Fact]
     public void Deve_retornar_apenas_bonus_comedia_quando_publico_30()
@@ -180,14 +127,9 @@ public class ComedyCalculatorTests
             Audience = 30
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        var credits = calculator.CalculateCredits();
-
-        // Base =0
-        // Bônus =30/5=6
+        var credits = calculator.CalculateCredits(performance, play);
 
         Assert.Equal(6, credits);
     }
@@ -206,14 +148,9 @@ public class ComedyCalculatorTests
             Audience = 35
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        var credits = calculator.CalculateCredits();
-
-        // Base =5
-        // Bônus =7
+        var credits = calculator.CalculateCredits(performance, play);
 
         Assert.Equal(12, credits);
     }
@@ -232,16 +169,10 @@ public class ComedyCalculatorTests
             Audience = 24
         };
 
-        var calculator = new ComedyCalculator(
-            performance,
-            play);
+        var calculator = new ComedyCalculator();
 
-        var credits = calculator.CalculateCredits();
-
-        //24/5=4
+        var credits = calculator.CalculateCredits(performance, play);
 
         Assert.Equal(4, credits);
     }
-
-    #endregion
 }

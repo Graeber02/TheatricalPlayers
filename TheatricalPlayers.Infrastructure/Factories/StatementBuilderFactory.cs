@@ -1,33 +1,28 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using TheatricalPlayers.Application.Enums;
+﻿using TheatricalPlayers.Application.Enums;
 using TheatricalPlayers.Application.Interfaces;
-using TheatricalPlayers.Infrastructure.Builders;
 
 namespace TheatricalPlayers.Infrastructure.Factories;
 
-public class StatementBuilderFactory
-    : IStatementBuilderFactory
+public sealed class StatementBuilderFactory : IStatementBuilderFactory
 {
-    private readonly IServiceProvider _provider;
+    private readonly IReadOnlyDictionary<StatementFormat, IStatementBuilder>
+        _builders;
 
     public StatementBuilderFactory(
-        IServiceProvider provider)
+        IEnumerable<IStatementBuilder> builders)
     {
-        _provider = provider;
+        _builders = builders.ToDictionary(
+            builder => builder.SupportedFormat);
     }
 
-    public IStatementBuilder Create(
-        StatementFormat format)
+    public IStatementBuilder Create(StatementFormat format)
     {
-        return format switch
+        if (_builders.TryGetValue(format, out var builder))
         {
-            StatementFormat.Text =>
-                _provider.GetRequiredService<TextStatementBuilder>(),
+            return builder;
+        }
 
-            StatementFormat.Xml =>
-                _provider.GetRequiredService<XmlStatementBuilder>(),
-
-            _ => throw new NotSupportedException()
-        };
+        throw new NotSupportedException(
+            $"Formato {format} não suportado.");
     }
 }

@@ -12,37 +12,49 @@ public class InMemoryPlayRepository : IPlayRepository
 {
     private readonly List<Play> _plays =
     [
-        new()
+                new()
         {
             Id = "hamlet",
             Name = "Hamlet",
             Type = PlayType.Tragedy,
-            Lines = 3200
+            Lines = 4024
         },
-
         new()
         {
             Id = "as-like",
             Name = "As You Like It",
             Type = PlayType.Comedy,
-            Lines = 2500
+            Lines = 2670
         },
-
         new()
         {
             Id = "othello",
             Name = "Othello",
             Type = PlayType.Tragedy,
-            Lines = 2800
+            Lines = 3560
         },
-
         new()
         {
-            Id = "alexander",
-            Name = "Alexander",
+            Id = "henry-v",
+            Name = "Henry V",
             Type = PlayType.Historical,
-            Lines = 4000
+            Lines = 3227
+        },
+        new()
+        {
+            Id = "king-john",
+            Name = "King John",
+            Type = PlayType.Historical,
+            Lines = 2648
+        },
+        new()
+        {
+            Id = "richard-iii",
+            Name = "Richard III",
+            Type = PlayType.Historical,
+            Lines = 3718
         }
+
     ];
 
     public Task<IReadOnlyCollection<Play>> GetAllAsync()

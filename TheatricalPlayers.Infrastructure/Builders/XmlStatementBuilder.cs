@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Xml.Linq;
+using TheatricalPlayers.Application.Enums;
 using TheatricalPlayers.Application.Interfaces;
 
 namespace TheatricalPlayers.Infrastructure.Builders;
@@ -8,6 +9,7 @@ public class XmlStatementBuilder : IStatementBuilder
 {
     private XElement _root = null!;
     private XElement _items = null!;
+    public StatementFormat SupportedFormat => StatementFormat.Xml;
 
     public void Start(string customer)
     {
@@ -32,6 +34,10 @@ public class XmlStatementBuilder : IStatementBuilder
     {
         _items.Add(
             new XElement("Item",
+
+                //new XElement(
+                //    "PlayName", 
+                //    playName),
 
                 new XElement(
                     "AmountOwed",

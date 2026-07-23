@@ -1,5 +1,6 @@
-﻿using System.Text;
-using System.Globalization;
+﻿using System.Globalization;
+using System.Text;
+using TheatricalPlayers.Application.Enums;
 using TheatricalPlayers.Application.Interfaces;
 
 namespace TheatricalPlayers.Infrastructure.Builders;
@@ -13,6 +14,7 @@ public class TextStatementBuilder : IStatementBuilder
 
     private readonly CultureInfo _culture =
         new("en-US");
+    public StatementFormat SupportedFormat => StatementFormat.Text;
 
     public void Start(string customer)
     {
@@ -26,7 +28,7 @@ public class TextStatementBuilder : IStatementBuilder
         int audience)
     {
         _builder.AppendLine(
-            $" {playName}: {amount.ToString("C", _culture)} ({audience} seats)");
+            $"  {playName}: {amount.ToString("C", _culture)} ({audience} seats)");
     }
 
     public void Finish(

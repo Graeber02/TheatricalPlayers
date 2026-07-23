@@ -8,14 +8,24 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Approval\expected.xml" />
+	  <None Remove="Approval\expected.xml" />
+	  <None Remove="Approval\expected.txt" />
+	  <None Remove="Approval\legacy.txt" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Include="Approval\expected.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
+	<ItemGroup>
+		<Content Include="Approval\expected.xml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Approval\expected.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Approval\legacy.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="10.0.1">
@@ -40,10 +50,6 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="NovaPasta\" />
   </ItemGroup>
 
 </Project>

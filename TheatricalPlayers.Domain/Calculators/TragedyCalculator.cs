@@ -1,34 +1,19 @@
 ﻿using TheatricalPlayers.Domain.Entities;
+using TheatricalPlayers.Domain.Enums;
 
 namespace TheatricalPlayers.Domain.Calculators;
 
-
-/// <summary>
-/// Calculadora de Tragédia.
-/// </summary>
-public class TragedyCalculator : PerformanceCalculator
+public sealed class TragedyCalculator : PerformanceCalculator
 {
-    public TragedyCalculator(
+    public override PlayType SupportedType => PlayType.Tragedy;
+
+    public override decimal CalculateAmount(
         Performance performance,
         Play play)
-        : base(performance, play)
     {
-    }
+        var baseAmount = CalculateBaseAmount(play);
+        var extraAudience = Math.Max(performance.Audience - 30, 0);
 
-    public override decimal CalculateAmount()
-    {
-        decimal amount = BaseAmount;
-
-        //if (Performance.Audience > 30)
-        //{
-        //    amount += (Performance.Audience - 30) * 10m;
-        //}
-        //ajuste regra de negocio mais evidente sem depender de if
-        var extraAudience =
-            Math.Max(Performance.Audience - 30, 0);
-
-        amount += extraAudience * 10m;
-
-        return amount;
+        return baseAmount + extraAudience * 10m;
     }
 }

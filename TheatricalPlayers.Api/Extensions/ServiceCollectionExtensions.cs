@@ -8,7 +8,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddApplicationLayers(this IServiceCollection services)
     {
         services.AddApplication();
-        services.AddInfrastructure();
+        //services.AddInfrastructure();
         return services;
     }
 }
