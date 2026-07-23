@@ -154,7 +154,7 @@ You earned 56 credits
 ## 🧪 Estratégia de testes
 
 - **Testes unitários por calculadora**, incluindo cenários de borda relevantes para a regra de negócio (plateia exatamente em 20/21/30/31, linhas abaixo de 1000 e acima de 4000)
-- **Testes de factory**, garantindo que cada tipo/gênero resolve para a implementação correta
+- **Testes de factory**, garantindo que cada gênero de peça (Tragedy, Comedy, Historical) resolve para a implementação correta de IPerformanceCalculator e que cada formato de saída (Text, Xml) resolve para a implementação correta de IStatementBuilder, validando que a resolução via dicionário nas factories funciona sem depender de if/switch
 - **Testes de aprovação** (`TheatricalPlayers.Tests/Approval`), comparando a saída completa do `StatementService` contra arquivos de referência (`expected.txt`, `expected.xml`, `legacy.txt`) — a forma mais confiável de garantir que uma refatoração não alterou o comportamento esperado pelo cliente
 
 ---
