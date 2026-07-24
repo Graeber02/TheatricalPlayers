@@ -198,6 +198,9 @@ TheatricalPlayers.Tests/
 
 ---
 
+## Video Explicando um pouco sobre a API
+https://drive.google.com/file/d/1AykaEWhSNAtx23awKEwnWvoFLktcgWPi/view?usp=drive_link
+
 ## 🔮 Possíveis evoluções futuras
 
 - Unificar `IStatementService` em um único método genérico exposto na interface (`GenerateAsync(request, format)`), já usado internamente
