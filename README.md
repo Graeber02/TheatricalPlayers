@@ -3,6 +3,7 @@
 API REST para cálculo de faturas (statements) de uma companhia de teatro, com suporte a múltiplos **gêneros de peça** e múltiplos **formatos de saída** (texto e XML), projetada para crescer sem exigir alterações em código já existente.
 
 Este projeto nasceu de um kata de refatoração clássico: partindo de uma lógica de cálculo baseada em `if/switch` por gênero, o objetivo foi reestruturar o design para acomodar um novo gênero (**Historical**) e um novo formato de saída (**XML**), mantendo o comportamento observável idêntico ao original — validado por testes de aprovação (*approval tests*).
+Adicionado Banco SQLite, adicionado tambem busca por Peças que retorna todas as peças, e cadastro de novas peças.
 
 ---
 
@@ -204,6 +205,5 @@ https://drive.google.com/file/d/1AykaEWhSNAtx23awKEwnWvoFLktcgWPi/view?usp=drive
 ## 🔮 Possíveis evoluções futuras
 
 - Unificar `IStatementService` em um único método genérico exposto na interface (`GenerateAsync(request, format)`), já usado internamente
-- Substituir `InMemoryPlayRepository` por uma persistência real (ex: EF Core + banco relacional)
 - Adicionar novos formatos de saída (JSON, PDF) reaproveitando o mesmo padrão `IStatementBuilder`
 - Adicionar autenticação/autorização à API
